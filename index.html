@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grimorio de Ginecología y Obstetricia</title>
+<link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dark: #8B6914;
+    --parchment: #F5EDD6;
+    --parchment-dark: #E8D9B0;
+    --ink: #1A1208;
+    --ink-light: #3D2B0A;
+    --crimson: #8B0000;
+    --crimson-light: #C41E3A;
+    --green-s: #1A472A;
+    --green-s-light: #2D6A4F;
+    --blue-r: #0E2A5A;
+    --blue-r-light: #1A4A8A;
+    --yellow-h: #FFD700;
+    --yellow-h-dark: #B8860B;
+    --purple: #4B0082;
+    --purple-light: #7B2FBE;
+    --border-gold: #C9A84C;
+    --shadow: rgba(0,0,0,0.4);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: #0D0D0D;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(139,0,0,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(14,42,90,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(26,71,42,0.05) 0%, transparent 60%);
+    min-height: 100vh;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+  }
+
+  /* Stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(201,168,76,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 35%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 25%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 75% 8%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 88% 20%, rgba(201,168,76,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 55%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 70%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 75%, rgba(201,168,76,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 65%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 5% 85%, rgba(201,168,76,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 45% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 80% 88%, rgba(201,168,76,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 95% 45%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page-wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* HEADER */
+  .grimoire-header {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .grimoire-header::before {
+    content: '✦ ✦ ✦';
+    display: block;
+    color: var(--gold);
+    font-size: 1.2rem;
+    letter-spacing: 1rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  .grimoire-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-shadow: 0 0 30px rgba(201,168,76,0.5), 2px 2px 4px rgba(0,0,0,0.8);
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .grimoire-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--gold);
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  .header-divider {
+    width: 60%;
+    margin: 1rem auto;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+    opacity: 0.7;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    padding: 0.4rem 1.5rem;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+  }
+
+  /* HOUSES NAV */
+  .houses-nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .house-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.8rem 0.5rem;
+    border: 1px solid;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+  }
+
+  .house-pill .h-icon { font-size: 1.5rem; }
+  .house-pill .h-name { font-size: 0.65rem; letter-spacing: 0.08em; }
+
+  .house-gryffindor {
+    background: rgba(139,0,0,0.15);
+    border-color: rgba(139,0,0,0.5);
+    color: #FF6B6B;
+  }
+  .house-gryffindor:hover { background: rgba(139,0,0,0.3); }
+
+  .house-slytherin {
+    background: rgba(26,71,42,0.15);
+    border-color: rgba(26,71,42,0.5);
+    color: #6BCB77;
+  }
+  .house-slytherin:hover { background: rgba(26,71,42,0.3); }
+
+  .house-ravenclaw {
+    background: rgba(14,42,90,0.2);
+    border-color: rgba(14,42,90,0.5);
+    color: #74B3FF;
+  }
+  .house-ravenclaw:hover { background: rgba(14,42,90,0.3); }
+
+  .house-hufflepuff {
+    background: rgba(184,134,11,0.15);
+    border-color: rgba(184,134,11,0.5);
+    color: var(--gold-light);
+  }
+  .house-hufflepuff:hover { background: rgba(184,134,11,0.25); }
+
+  /* TABLE OF CONTENTS */
+  .toc-scroll {
+    background: rgba(245,237,214,0.05);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 6px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .toc-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    text-align: center;
+    margin-bottom: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem 1.5rem;
+  }
+
+  .toc-item {
+    color: var(--gold);
+    font-family: 'IM Fell English', serif;
+    font-size: 0.95rem;
+    text-decoration: none;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .toc-item:hover { opacity: 1; color: var(--gold-light); }
+  .toc-item::before { content: '§'; font-size: 0.8rem; opacity: 0.6; }
+
+  /* SECTION / SCROLL */
+  .grimoire-section {
+    background: linear-gradient(135deg, rgba(245,237,214,0.97) 0%, rgba(232,217,176,0.97) 100%);
+    border: 1px solid rgba(201,168,76,0.5);
+    border-radius: 6px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .grimoire-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold-dark), var(--gold-light), var(--gold-dark));
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 1.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    background: rgba(201,168,76,0.08);
+    user-select: none;
+  }
+
+  .section-house-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,0.4);
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--ink);
+    flex: 1;
+    letter-spacing: 0.03em;
+  }
+
+  .section-toggle {
+    font-size: 1.2rem;
+    color: var(--gold-dark);
+    transition: transform 0.3s;
+    font-family: 'Cinzel', serif;
+  }
+
+  .section-toggle.open { transform: rotate(180deg); }
+
+  .section-body {
+    padding: 1.8rem 2rem;
+    display: none;
+  }
+
+  .section-body.open { display: block; }
+
+  /* CONTENT TYPOGRAPHY */
+  .section-body h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 1.5rem 0 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(139,105,20,0.25);
+    letter-spacing: 0.03em;
+  }
+
+  .section-body h3:first-child { margin-top: 0; }
+
+  .section-body p {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--ink-light);
+    margin-bottom: 0.8rem;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  /* SPELL BOXES - key info boxes */
+  .spell-box {
+    border-left: 3px solid;
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    border-radius: 0 4px 4px 0;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .spell-box.definition {
+    border-color: var(--crimson);
+    background: rgba(139,0,0,0.06);
+    color: #3D0A0A;
+  }
+
+  .spell-box.warning {
+    border-color: #B8860B;
+    background: rgba(184,134,11,0.08);
+    color: #3D2B0A;
+  }
+
+  .spell-box.high-yield {
+    border-color: var(--green-s);
+    background: rgba(26,71,42,0.06);
+    color: #0D2B12;
+  }
+
+  .spell-box.blue-info {
+    border-color: var(--blue-r);
+    background: rgba(14,42,90,0.06);
+    color: #071428;
+  }
+
+  .spell-box-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+    opacity: 0.7;
+  }
+
+  /* GRIMOIRE TABLES */
+  .grimoire-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.97rem;
+  }
+
+  .grimoire-table th {
+    background: rgba(139,105,20,0.15);
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 2px solid rgba(201,168,76,0.4);
+  }
+
+  .grimoire-table td {
+    padding: 0.55rem 0.8rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    color: var(--ink-light);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .grimoire-table tr:last-child td { border-bottom: none; }
+  .grimoire-table tr:nth-child(even) td { background: rgba(201,168,76,0.04); }
+
+  /* POTION CARDS - 2-col or 3-col cards */
+  .potion-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+
+  .potion-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .potion-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+  .potion-card {
+    background: rgba(201,168,76,0.06);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    padding: 0.9rem;
+  }
+
+  .potion-card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  .potion-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-light);
+    margin-bottom: 0.3rem;
+  }
+
+  /* HOUSE BADGE COLORS */
+  .badge-g { background: rgba(139,0,0,0.12); }
+  .badge-s { background: rgba(26,71,42,0.12); }
+  .badge-r { background: rgba(14,42,90,0.15); }
+  .badge-h { background: rgba(184,134,11,0.12); }
+
+  /* INCANTATION - key term highlight */
+  .incantation {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--crimson);
+    letter-spacing: 0.02em;
+  }
+
+  /* HORCRUX - critical warning */
+  .horcrux-alert {
+    background: rgba(139,0,0,0.08);
+    border: 1px solid rgba(139,0,0,0.4);
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    margin: 1rem 0;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.97rem;
+    color: #3D0A0A;
+    line-height: 1.6;
+  }
+
+  .horcrux-alert::before {
+    content: '⚠ ';
+    font-size: 1rem;
+    color: var(--crimson);
+  }
+
+  /* SEPARATOR */
+  .rune-divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1rem;
+    margin: 1.5rem 0;
+    opacity: 0.5;
+    letter-spacing: 0.5rem;
+  }
+
+  /* FOOTER */
+  .grimoire-footer {
+    text-align: center;
+    color: rgba(201,168,76,0.5);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 1rem;
+    padding: 2rem 0 1rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .grimoire-title { font-size: 1.8rem; }
+    .toc-grid { grid-template-columns: repeat(2, 1fr); }
+    .houses-nav { grid-template-columns: repeat(2, 1fr); }
+    .potion-grid.cols-3 { grid-template-columns: repeat(2, 1fr); }
+    .section-body { padding: 1.2rem 1.2rem; }
+  }
+
+  @media (max-width: 480px) {
+    .toc-grid { grid-template-columns: 1fr; }
+    .potion-grid.cols-2, .potion-grid.cols-3 { grid-template-columns: 1fr; }
+  }
+
+  /* Scroll to top */
+  #scroll-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 100;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  #scroll-top:hover { background: rgba(201,168,76,0.3); }
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="grimoire-header">
+    <div class="grimoire-title">Grimorio de<br>Ginecología y Obstetricia</div>
+    <div class="grimoire-subtitle">Conocimiento arcano del ciclo reproductivo femenino</div>
+    <div class="header-divider"></div>
+    <div class="header-badge">Tecnológico de Monterrey · 8vo Semestre · ENARM · USMLE</div>
+  </header>
+
+  <!-- HOUSES NAV -->
+  <nav class="houses-nav">
+    <a class="house-pill house-gryffindor" href="#endocrinologia">
+      <span class="h-icon">🦁</span>
+      <span class="h-name">GRYFFINDOR</span>
+      <span style="font-size:0.6rem;opacity:0.8">Endocrinología</span>
+    </a>
+    <a class="house-pill house-slytherin" href="#patologia">
+      <span class="h-icon">🐍</span>
+      <span class="h-name">SLYTHERIN</span>
+      <span style="font-size:0.6rem;opacity:0.8">Patología Ginec.</span>
+    </a>
+    <a class="house-pill house-ravenclaw" href="#embarazo">
+      <span class="h-icon">🦅</span>
+      <span class="h-name">RAVENCLAW</span>
+      <span style="font-size:0.6rem;opacity:0.8">Complicaciones</span>
+    </a>
+    <a class="house-pill house-hufflepuff" href="#parto">
+      <span class="h-icon">🦡</span>
+      <span class="h-name">HUFFLEPUFF</span>
+      <span style="font-size:0.6rem;opacity:0.8">Parto y Puerperio</span>
+    </a>
+  </nav>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc-scroll">
+    <div class="toc-title">✦ Índice del Grimorio ✦</div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#amenorrea">Amenorrea</a>
+      <a class="toc-item" href="#infertilidad">Infertilidad</a>
+      <a class="toc-item" href="#menopausia">Transición Menopáusica</a>
+      <a class="toc-item" href="#cancer-mama">Cáncer de Mama</a>
+      <a class="toc-item" href="#sop">Síndrome de Ovario Poliquístico</a>
+      <a class="toc-item" href="#sua">Sangrado Uterino Anormal</a>
+      <a class="toc-item" href="#fecundacion">Fecundación e Implantación</a>
+      <a class="toc-item" href="#etg">Enfermedad Trofoblástica</a>
+      <a class="toc-item" href="#ectopico">Embarazo Ectópico</a>
+      <a class="toc-item" href="#diabetes-gest">Diabetes Gestacional</a>
+      <a class="toc-item" href="#hipertension">Trastornos Hipertensivos</a>
+      <a class="toc-item" href="#sangrado-1t">Sangrado 1er Trimestre</a>
+      <a class="toc-item" href="#sangrado-2-3t">Sangrado 2°-3er Trimestre</a>
+      <a class="toc-item" href="#parto-pretermino">Parto Pretérmino y RPM</a>
+      <a class="toc-item" href="#puerperio">Puerperio Patológico</a>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: AMENORREA -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="amenorrea">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-g">🦁</div>
+      <div class="section-title">Amenorrea</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        Ausencia de menstruación. <span class="incantation">Primaria:</span> ausencia de menarca a los 15 años con caracteres sexuales secundarios presentes, o a los 13 sin ellos. <span class="incantation">Secundaria:</span> ausencia ≥3 meses en mujer con ciclos previos, o ≥6 meses con ciclos irregulares.
+      </div>
+
+      <h3>Clasificación — Las Cuatro Casas de la Amenorrea</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">🔱 Hipogonadismo Hipogonadotrópico</div>
+          <p>FSH y LH bajas → falla hipotalámica o hipofisaria.</p>
+          <p><strong>Causas:</strong> Síndrome de Kallmann (anosmia + falta de migración GnRH), anorexia nerviosa, ejercicio extremo, estrés, hiperprolactinemia, tumores hipofisarios (prolactinoma), síndrome de Sheehan.</p>
+          <p><strong>Clave:</strong> GnRH pulsátil ausente → no estimulación FSH/LH → no foliculogénesis.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">⚡ Hipogonadismo Hipergonadotrópico</div>
+          <p>FSH y LH elevadas → falla ovárica primaria.</p>
+          <p><strong>Causas:</strong> Síndrome de Turner (45,X) — causa más común de amenorrea primaria con ausencia de caracteres sexuales. Insuficiencia ovárica prematura (&lt;40 años). Disgenesia gonadal.</p>
+          <p><strong>Clave:</strong> Ovario no responde → retroalimentación negativa perdida → FSH↑↑.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">✨ Amenorrea Eugonadotrópica</div>
+          <p>Gonadotropinas normales → causa anatómica u outflow tract.</p>
+          <p><strong>Causas:</strong> Síndrome de Asherman (sinequias uterinas), himen imperforado, tabique vaginal transverso, síndrome de Müller (agenesia vagina/útero = MRKH), SOP (más común de amenorrea secundaria eugonadotrópica).</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">🌿 Causas Anatómicas / Endócrinas Mixtas</div>
+          <p>Hipotiroidismo, hiperprolactinemia, síndrome de Cushing, hiperplasia suprarrenal congénita — todas pueden causar amenorrea por alteración del eje HPO.</p>
+          <p><strong>Hiperprolactinemia:</strong> prolactina inhibe GnRH pulsátil → anovulación y amenorrea.</p>
+        </div>
+      </div>
+
+      <h3>Evaluación Diagnóstica — El Mapa del Merodeador</h3>
+
+      <div class="spell-box blue-info">
+        <div class="spell-box-title">PROTOCOLO DIAGNÓSTICO</div>
+        <strong>Paso 1:</strong> Descartar embarazo (β-hCG). <strong>Paso 2:</strong> TSH y prolactina. <strong>Paso 3:</strong> FSH y LH. <strong>Paso 4:</strong> Prueba de progesterona. Si hay sangrado = estrógenos presentes, outflow intacto. Si no hay sangrado → deficiencia de estrógenos o causa anatómica. <strong>Paso 5:</strong> Prueba de estrógeno + progesterona. Si no sangra → causa anatómica (Asherman, obstrucción). <strong>Paso 6:</strong> Imagen (RM hipofisiaria si prolactina↑, US pélvico).
+      </div>
+
+      <table class="grimoire-table">
+        <thead>
+          <tr><th>Resultado FSH</th><th>Diagnóstico probable</th><th>Siguiente paso</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>FSH alta (>40)</td><td>Falla ovárica / Turner</td><td>Cariotipo, AMH</td></tr>
+          <tr><td>FSH baja/normal</td><td>Hipotalámica / hipofisaria</td><td>RM cerebral, prolactina</td></tr>
+          <tr><td>FSH normal + sin sangrado con E+P</td><td>Causa anatómica</td><td>Histeroscopia, SIS</td></tr>
+          <tr><td>FSH normal + LH alta, andrógenos↑</td><td>SOP</td><td>Ultrasonido ovárico, HOMA-IR</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Tratamiento General</h3>
+      <p><span class="incantation">Hipogonadismo hipogonadotrópico:</span> tratar causa subyacente. Inducción ovulación con gonadotropinas o GnRH pulsátil si desea fertilidad. TRH si no desea fertilidad.</p>
+      <p><span class="incantation">Hipogonadismo hipergonadotrópico:</span> terapia de reemplazo hormonal (estrógenos + progesterona) para prevenir osteoporosis y síntomas vasomotores.</p>
+      <p><span class="incantation">Hiperprolactinemia:</span> agonistas dopaminérgicos (cabergolina, bromocriptina). Cirugía si adenoma grande o resistente.</p>
+      <p><span class="incantation">Asherman:</span> lisis histeroscópica de sinequias + estrógenos postoperatorios.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: INFERTILIDAD -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="infertilidad">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-g">🦁</div>
+      <div class="section-title">Infertilidad y Reproducción Asistida</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        <span class="incantation">Esterilidad:</span> incapacidad de concebir tras 12 meses de relaciones sexuales sin protección con frecuencia razonable. Afecta 10–15% de parejas en edad reproductiva. La probabilidad mensual de concebir es 20–25%. Fecundidad declina cerca de los 32 años y acelera después de los 37 (↑aneuploidía).
+      </div>
+
+      <h3>Etiología — ⅓ Femenina · ⅓ Masculina · ⅓ Mixta</h3>
+
+      <table class="grimoire-table">
+        <thead>
+          <tr><th>Factor</th><th>%</th><th>Causas principales</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Masculino</td><td>25%</td><td>Oligospermia, azoospermia, varicocele, hipogonadismo</td></tr>
+          <tr><td>Ovulatorio</td><td>27%</td><td>SOP, hiperprolactinemia, hipotiroidismo, falla ovárica prematura</td></tr>
+          <tr><td>Tubario/uterino</td><td>22%</td><td>EPI, endometriosis, leiomiomas, pólipos, Asherman</td></tr>
+          <tr><td>Otras</td><td>9%</td><td>Cervical, inmunológica</td></tr>
+          <tr><td>Inexplicable</td><td>17%</td><td>Sin causa identificable tras estudio completo</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Valoración Femenina</h3>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">TRÍO DIAGNÓSTICO ESENCIAL</div>
+        (1) Confirmar ovulación. (2) Anatomía reproductiva normal. (3) Propiedades normales del semen.
+      </div>
+
+      <p><span class="incantation">Detección de ovulación:</span> ciclos regulares 25–35 días = probable ovulación. BBT bifásica (↑0.17°C postovulación). Estuches de LH urinaria (iniciar 2–3 días antes del pico esperado). Progesterona sérica día 21–23: >4–6 ng/mL confirma ovulación.</p>
+
+      <p><span class="incantation">Reserva ovárica:</span> FSH basal (día 2–4): >10 mUI/mL = reserva reducida. AMH: mejor marcador (independiente del ciclo, producida por células de granulosa de folículos pequeños; 2–3× elevada en SOP, reducida en falla ovárica). AFC (recuento folículos antrales 2–10 mm): &lt;3–6 = respuesta pobre a estimulación.</p>
+
+      <p><span class="incantation">Factor tubario:</span> histerosalpingografía (días 5–10) — permeabilidad tubaria y cavidad uterina. Laparoscopia — permite diagnóstico y tratamiento simultáneo de endometriosis y adherencias.</p>
+
+      <table class="grimoire-table">
+        <thead>
+          <tr><th>Método</th><th>Permeabilidad tubaria</th><th>Cavidad uterina</th><th>Endometriosis/adherencias</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Histerosalpingografía</td><td>✓✓</td><td>✓</td><td>+/−</td></tr>
+          <tr><td>Ecografía transvaginal</td><td>−</td><td>✓</td><td>−</td></tr>
+          <tr><td>Eco con solución salina (SIS)</td><td>−</td><td>✓✓</td><td>−</td></tr>
+          <tr><td>Histeroscopia</td><td>−</td><td>✓✓✓</td><td>−</td></tr>
+          <tr><td>Laparoscopia</td><td>✓</td><td>−</td><td>✓✓✓</td></tr>
+          <tr><td>Resonancia magnética</td><td>−</td><td>✓✓</td><td>+ (endometrioma)</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Análisis del Semen — Límites de Referencia (OMS 2010)</h3>
+
+      <table class="grimoire-table">
+        <thead>
+          <tr><th>Parámetro</th><th>Valor normal</th><th>Término patológico</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Volumen</td><td>>1.5 mL</td><td>Hipospermia / aspermia</td></tr>
+          <tr><td>Concentración</td><td>>15 millones/mL</td><td>Oligospermia</td></tr>
+          <tr><td>Motilidad total</td><td>>40%</td><td>Astenospermia</td></tr>
+          <tr><td>Morfología (Kruger)</td><td>>4%</td><td>Teratozoospermia</td></tr>
+          <tr><td>Leucocitos</td><td>&lt;1 millón/mL</td><td>Leucocitospermia</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spell-box warning">
+        <div class="spell-box-title">INTERPRETACIÓN HORMONAL MASCULINA</div>
+        FSH baja + testosterona baja → hipogonadismo hipogonadotrópico (hipotálamo/hipófisis). FSH alta + testosterona baja → insuficiencia testicular primaria. Varicocele: más frecuente izquierdo, eleva temperatura escrotal, tratamiento: ligadura quirúrgica o embolización. Klinefelter (47,XXY): causa 1–2% infertilidad masculina.
+      </div>
+
+      <h3>Técnicas de Reproducción Asistida</h3>
+
+      <div class="potion-grid cols-3">
+        <div class="potion-card">
+          <div class="potion-card-title">FIV</div>
+          <p>Estimulación ovárica controlada → aspiración transvaginal → fecundación in vitro → transferencia transcervical. Indicación: factor tubario, ovárico, masculino severo, inexplicable.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">ICSI</div>
+          <p>Inyección intracitoplasmática de un espermatozoide. Técnica de elección en factor masculino severo (oligospermia grave, azoospermia). Los espermatozoides pueden obtenerse por TESE.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">IIU</div>
+          <p>Inseminación intrauterina: para factor cervical, masculino leve-moderado e infertilidad inexplicable. Se combina con superovulación (clomifeno o gonadotropinas).</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Inducción ovulación</div>
+          <p><strong>1°:</strong> Citrato de clomifeno (SERM, ↑GnRH pulsátil) o letrozol (inhibidor aromatasa, menos efectos). <strong>2°:</strong> Gonadotropinas exógenas (hMG, FSH recombinante). <strong>SOP:</strong> Metformina ± letrozol.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Criopreservación</div>
+          <p>Vitrificación de ovocitos o embriones. Tejido ovárico: opción pre-quimioterapia (riesgo: reintroducción células malignas). Embriones: permiten múltiples transferencias sin nueva estimulación.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Donación / Subrogación</div>
+          <p>Donación de óvulos: falla ovárica o enfermedad genética materna. Madre sustituta: factor uterino incorregible, riesgo obstétrico prohibitivo, abortos recurrentes inexplicables.</p>
+        </div>
+      </div>
+
+      <div class="horcrux-alert">Síndrome de hiperestimulación ovárica (SHO): ascitis, dolor abdominal, oliguria, hemoconcentración, tromboembolia — desencadenado por hCG exógena o endógena. Mayor riesgo con SOP. El principal riesgo fetal de la FIV es el embarazo múltiple.</div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: MENOPAUSIA -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="menopausia">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-h">🦡</div>
+      <div class="section-title">Transición Menopáusica</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        <span class="incantation">Menopausia:</span> cese permanente de la menstruación por pérdida de función ovárica. Se diagnostica retrospectivamente tras 12 meses de amenorrea. Edad promedio: 51 años. La <span class="incantation">perimenopausia</span> puede durar 4–10 años antes de la menopausia.
+      </div>
+
+      <h3>Fisiología de la Transición</h3>
+      <p>La pérdida progresiva de folículos ováricos primordiales conduce a reducción de inhibina B → FSH↑ en fase folicular temprana (primer marcador hormonal). Posteriormente cae el estradiol → LH↑. La estrona (sintetizada en tejido adiposo por aromatización de androstenediona suprarrenal) se convierte en el estrógeno predominante postmenopáusico.</p>
+
+      <table class="grimoire-table">
+        <thead>
+          <tr><th>Cambio hormonal</th><th>Consecuencia clínica</th><th>Mecanismo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>↓ Estradiol</td><td>Síntomas vasomotores, atrofia urogenital, osteopenia</td><td>Pérdida de folículos → cuerpo lúteo → estrógeno</td></tr>
+          <tr><td>↑ FSH (>40 mUI/mL)</td><td>Marcador de falla ovárica</td><td>↓ Inhibina B → retroalimentación perdida</td></tr>
+          <tr><td>↓ Progesterona</td><td>Ciclos anovulatorios → sangrado irregular</td><td>Ausencia de cuerpo lúteo</td></tr>
+          <tr><td>Andrógenos relativamente conservados</td><td>Hirsutismo leve, libido</td><td>Teca ovárica + suprarrenal siguen activas</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Síntomas Vasomotores (Sofocos)</h3>
+      <p>Afectan 75–85% de mujeres. Mediados por noradrenalina: la caída de estrógenos estrecha la zona termoneutral hipotalámica → respuesta vasomotora exagerada a mínimas fluctuaciones de temperatura. Duración media: 7 años (rango 1–20 años).</p>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">TRATAMIENTO VASOMOTOR — ALTA IMPORTANCIA</div>
+        <strong>1° línea:</strong> Terapia de reemplazo hormonal (TRH) — más efectiva. <strong>Contraindicaciones TRH:</strong> Ca mama, Ca endometrio, TVP activa, ECV, enfermedad hepática, sangrado vaginal no diagnosticado.<br>
+        <strong>No hormonales:</strong> ISRS/IRSN (venlafaxina, paroxetina), gabapentina, clonidina — para contraindicadas a TRH.
+      </div>
+
+      <h3>Osteoporosis Postmenopáusica</h3>
+      <p>Los estrógenos inhiben la actividad osteoclástica. Su deficiencia → predominio de resorción ósea → pérdida de 1–5% de masa ósea/año los primeros 5 años postmenopausia. El hueso trabecular (columna, muñeca) se pierde más rápidamente. Se tamiza con DEXA: osteopenia T-score −1 a −2.5; osteoporosis T-score &lt;−2.5.</p>
+
+      <h3>Síndrome Urogenital de la Menopausia (GSM)</h3>
+      <p>Atrofia vulvovaginal por hipoestrogenismo: sequedad, dispareunia, disuria, urgencia urinaria. El epitelio vaginal pierde glucógeno → pH sube (&gt;5) → disbiosis. Tratamiento: estrógenos vaginales locales (mínima absorción sistémica, no contraindicados en la mayoría), lubricantes.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: CÁNCER DE MAMA -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="cancer-mama">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-r">🦅</div>
+      <div class="section-title">Cáncer de Mama</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">EPIDEMIOLOGÍA</div>
+        Cáncer más común en mujeres (excluyendo piel). 2da causa de muerte por cáncer femenino. Edad media al diagnóstico: 60–61 años. Principal causa de muerte en mujeres de 20–39 años. BRCA1/2: 5–8% de todos los casos; riesgo de por vida hasta 85%.
+      </div>
+
+      <h3>Factores de Riesgo</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Factores que AUMENTAN riesgo</div>
+          <p>Menarquia temprana (&lt;12 años), menopausia tardía (&gt;50), nuliparidad, primer embarazo &gt;30 años, historia familiar (1er grado), mutación BRCA1/2, antecedente de Ca mama contralateral, lesiones proliferativas con atipia, exposición a radiación.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Factores PROTECTORES</div>
+          <p>Menarquia tardía, menopausia artificial, lactancia materna prolongada, multiparidad, ejercicio, menopausia temprana. Cambios fibroquísticos sin atipia: NO aumentan riesgo.</p>
+        </div>
+      </div>
+
+      <h3>Genética — BRCA1 y BRCA2</h3>
+      <p><span class="incantation">BRCA1 (17q21):</span> riesgo Ca mama 45–81%, Ca ovario 18–54%. <span class="incantation">BRCA2 (13q12-13):</span> riesgo Ca mama 27–85%, Ca ovario 6–27%. BRCA2 también aumenta Ca próstata, páncreas, colon. En varones: BRCA1 1.8%, BRCA2 8.3% riesgo de por vida. Tamizaje en portadoras: RM desde 25 años; mamografía + RM desde 30 años.</p>
+
+      <h3>Cuadro Clínico</h3>
+      <p><span class="incantation">Más frecuente:</span> masa indolora, firme/dura, márgenes mal definidos, asimétrica. <span class="incantation">Ganglios:</span> axilares reciben 85% del drenaje; factor pronóstico más significativo. Ganglios supraclaviculares = estadio IIIC mínimo, alta probabilidad metástasis a distancia. <span class="incantation">Metástasis más comunes:</span> hueso, hígado, pulmones.</p>
+
+      <div class="horcrux-alert">Signo de Paget del pezón: erupción eccematosa del pezón → 50% tiene masa palpable (95% carcinoma ductal subyacente). Sin masa → 75% CDIS. Carcinoma inflamatorio: edema difuso de piel, borde erisipeloide, sin masa, émbolos tumorales en vasos linfáticos dérmicos, 35% tiene metástasis al diagnóstico.</div>
+
+      <h3>Diagnóstico — La Tríada Mágica</h3>
+      <p><span class="incantation">1. Mamografía:</span> método de detección de elección. Sensibilidad 70–90%, especificidad >90%. Tamizaje: cada 1–2 años desde los 40. <span class="incantation">2. Biopsia:</span> PAAF (no distingue invasivo vs in situ). Biopsia con aguja gruesa (core biopsia): distingue invasivo/in situ y permite inmunohistoquímica. NUNCA iniciar tratamiento sin histología. <span class="incantation">3. Receptores:</span> RE/RP → terapia hormonal. HER2 → trastuzumab.</p>
+
+      <h3>Tipos Patológicos</h3>
+      <table class="grimoire-table">
+        <thead><tr><th>Tipo</th><th>Frecuencia</th><th>Características</th></tr></thead>
+        <tbody>
+          <tr><td>Ductal infiltrante (NOS)</td><td>80–85%</td><td>Más común, pronóstico intermedio</td></tr>
+          <tr><td>Lobulillar infiltrante</td><td>4–10%</td><td>Bilateral más frecuente, difícil de detectar</td></tr>
+          <tr><td>Medular</td><td>3–6%</td><td>Mejor pronóstico, RE−, frecuente en BRCA1</td></tr>
+          <tr><td>Mucinoso (coloide)</td><td>3–6%</td><td>Buen pronóstico, mujeres mayores</td></tr>
+          <tr><td>CDIS</td><td>Variable</td><td>No invasivo, no metastatiza</td></tr>
+          <tr><td>CLIS</td><td>Variable</td><td>Lesión premaligna, riesgo 25–30% de Ca ductal en 15 años</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Tratamiento</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Cirugía</div>
+          <p><strong>Conservadora (lumpectomía + RT):</strong> márgenes negativos, enfermedad unicéntrica, sin RT previa, no embarazo. <strong>Mastectomía radical modificada:</strong> menos invasiva que radical clásica. <strong>Ganglio centinela:</strong> alternativa a disección axilar completa.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Terapia Sistémica Adyuvante</div>
+          <p><strong>RE/RP+, premenopáusica:</strong> tamoxifeno 5 años (riesgo: Ca endometrio, TVP). <strong>RE/RP+, posmenopáusica:</strong> inhibidores aromatasa (anastrozol, letrozol) — mejor supervivencia que tamoxifeno (riesgo: osteoporosis, artralgia). <strong>HER2+:</strong> trastuzumab. <strong>RE/RP−:</strong> quimioterapia (antraciclinas + taxanos).</p>
+        </div>
+      </div>
+
+      <h3>Seguimiento</h3>
+      <p>Exploración física c/3–6 meses × 3 años, luego c/6–12 meses hasta año 5, luego anual. Mamografía anual (no antes de 6 meses post-RT). Tamoxifeno → exámenes pélvicos anuales. Inhibidores aromatasa → densitometría ósea periódica y perfil lipídico.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: SOP -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="sop">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-s">🐍</div>
+      <div class="section-title">Síndrome de Ovario Poliquístico (SOP)</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">CRITERIOS DE ROTTERDAM (2 DE 3)</div>
+        (1) Oligo/anovulación. (2) Hiperandrogenismo clínico o bioquímico. (3) Morfología ovárica poliquística (PCOM): >20 folículos/ovario de 2–9 mm O volumen ovárico >10 mL. — La ecografía NO se recomienda en los primeros 8 años post-menarquia.
+      </div>
+
+      <h3>Fisiopatología — El Ciclo Vicioso</h3>
+
+      <div class="spell-box blue-info">
+        <div class="spell-box-title">CASCADA FISIOPATOLÓGICA</div>
+        ↑ Pulsatilidad GnRH → ↑ LH (relación LH:FSH >2:1 en 60%) → ↑ andrógenos en células de la teca ovárica → ↓ SHBG (por hiperinsulinemia) → ↑ testosterona libre → hiperandrogenismo clínico. Paralelamente: resistencia a insulina → hiperinsulinemia → potencia efecto LH sobre teca → más andrógenos → conversión periférica a estrona (por aromatasa en tejido adiposo) → retroalimentación estrogénica acíclica → más LH → ciclo vicioso. La anovulación resulta de: (1) alteración GnRH pulsátil, (2) resistencia insulínica, (3) andrógenos intraovaricos elevados que detienen maduración folicular.
+      </div>
+
+      <h3>Manifestaciones Clínicas</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Hiperandrogenismo</div>
+          <p><strong>Hirsutismo:</strong> escala de Ferriman-Gallwey ≥8 (9 áreas, 0–4 c/u). Testosterona→DHT por 5α-reductasa en folículo piloso → vello terminal irreversible. Áreas: labio superior, mentón, tórax, línea alba.</p>
+          <p><strong>Acné:</strong> persistente, moderado-grave o de aparición tardía → DHT en glándulas sebáceas.</p>
+          <p><strong>Alopecia androgénica:</strong> escala Ludwig, difusa en coronilla, línea frontal conservada.</p>
+          <p><strong>Virilización (NO típica de SOP):</strong> clitoromegalia, masa muscular↑, voz grave → sospechar tumor.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Disfunción Menstrual y Metabólica</div>
+          <p><strong>Oligomenorrea:</strong> &lt;9 períodos/año. <strong>Amenorrea:</strong> ausencia ≥3 meses consecutivos.</p>
+          <p><strong>Resistencia a insulina:</strong> en delgadas y obesas. Acantosis nigricans (marcador cutáneo). Riesgo DM2 ↑↑.</p>
+          <p><strong>Obesidad androide:</strong> patrón central → factor de riesgo independiente ECV. La obesidad ↓ SHBG → exacerba hiperandrogenismo.</p>
+          <p><strong>Dislipidemia:</strong> ↑ LDL, ↑ triglicéridos, ↓ HDL. Síndrome metabólico en 45% de SOP.</p>
+        </div>
+      </div>
+
+      <h3>Diagnóstico Diferencial — Descartar Siempre</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Condición</th><th>Clave diagnóstica</th><th>Estudio</th></tr></thead>
+        <tbody>
+          <tr><td>Hipotiroidismo</td><td>TSH↑, síntomas hipotiroideos</td><td>TSH</td></tr>
+          <tr><td>Hiperprolactinemia</td><td>Galactorrea, prolactina↑</td><td>Prolactina sérica</td></tr>
+          <tr><td>HCS inicio tardío (21-OH)</td><td>17-OH-progesterona >200 ng/100 mL</td><td>17-OH-P (basal o post-ACTH)</td></tr>
+          <tr><td>Tumor ovárico productor de andrógenos</td><td>Testosterona total >200 ng/100 mL, inicio súbito de virilización</td><td>Imagen ovárica</td></tr>
+          <tr><td>Tumor suprarrenal</td><td>DHEAS >700 µg/100 mL</td><td>TC suprarrenal</td></tr>
+          <tr><td>Síndrome de Cushing</td><td>Cortisol↑, distribución centrípeta grasa</td><td>Cortisol libre urinario 24h</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Complicaciones a Largo Plazo</h3>
+      <p>Riesgo de cáncer endometrial 3–4× mayor (exposición estrogénica sin oposición progesterónica crónica → hiperplasia → neoplasia). Diabetes mellitus tipo 2. Enfermedad cardiovascular. Apnea obstructiva del sueño. Infertilidad anovulatoria. En embarazo: aborto espontáneo 30–50%, diabetes gestacional, HTA, parto pretérmino.</p>
+
+      <h3>Tratamiento</h3>
+
+      <div class="potion-grid cols-3">
+        <div class="potion-card">
+          <div class="potion-card-title">Estilo de Vida (1° línea)</div>
+          <p>Pérdida del 5% del peso restaura ciclos ovulatorios. Dieta, ejercicio, manejo del estrés. Retrasar TRA si IMC >35.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Regulación menstrual</div>
+          <p>ACO combinados: regularizan ciclos, ↓ andrógenos, protegen endometrio. Si no tolera ACO → progesterona cíclica c/1–3 meses. Metformina: restaura ciclos, ↓ hiperandrogenismo, ↓ peso.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Infertilidad anovulatoria</div>
+          <p>1° letrozol (inhibidor aromatasa). 2° citrato de clomifeno. 3° metformina coadyuvante. 4° gonadotropinas exógenas. 5° FIV/ICSI. IVM útil en SOP (↓ riesgo SHO).</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Hirsutismo</div>
+          <p>ACO (suprime gonadotropinas → ↓ andrógenos ováricos). Espironolactona (antiandrogénico). Finasterida (5α-reductasa). Eflornitina tópica (inhibe ODC → ↓ crecimiento vello). Depilación laser.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Resistencia a insulina</div>
+          <p>Metformina: ↑ sensibilidad insulínica, ↓ andrógenos, ↓ riesgo DM2. Análogos GLP-1 en obesidad. Tamizaje periódico de glucosa en todas las pacientes.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Acné</div>
+          <p>ACO combinados. Espironolactona. Peróxido de benzoilo. Retinoides tópicos. Antibióticos tópicos.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: SUA -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="sua">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-s">🐍</div>
+      <div class="section-title">Sangrado Uterino Anormal (SUA)</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">TERMINOLOGÍA NORMAL</div>
+        Ciclo normal: frecuencia 24–38 días, duración ≤8 días, volumen 5–80 mL. <span class="incantation">SUA agudo:</span> sangrado que requiere intervención inmediata. <span class="incantation">SUA crónico:</span> presente la mayor parte de los últimos 6 meses.
+      </div>
+
+      <h3>Clasificación PALM-COEIN</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">PALM — Causas Estructurales</div>
+          <p><strong>P</strong>ólipo endometrial/endocervical: asintomáticos frecuentemente; factores de riesgo: edad, obesidad, tamoxifeno. Dx: histeroscopia (gold standard).</p>
+          <p><strong>A</strong>denomiosis: endometrio en miometrio → útero agrandado, doloroso. Dx definitivo: histología.</p>
+          <p><strong>L</strong>eiomioma: subseroso (asintomático), intramural (↑ volumen menstrual), submucoso (mayor afectación fertilidad y sangrado).</p>
+          <p><strong>M</strong>alignidad/hiperplasia: neoplasia intraepitelial endometrial, Ca endometrial — siempre descartar en posmenopáusica.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">COEIN — Causas No Estructurales</div>
+          <p><strong>C</strong>oagulopatía: Enfermedad de von Willebrand más común. En adolescentes con SUA → descartar siempre. Prueba: actividad vWF-cofactor ristocetina, factor VIII.</p>
+          <p><strong>O</strong>vulatoria: anovulación (SOP, perimenopausia, hipotiroidismo) → estrógeno sin oposición → endometrio proliferativo → sangrado impredecible.</p>
+          <p><strong>E</strong>ndometrial: alteraciones locales de hemostasia (↓factor tisular, ↑fibrinólisis).</p>
+          <p><strong>I</strong>atrogénico: DIU de cobre (↑sangrado), progestinas, anticoagulantes, tamoxifeno.</p>
+          <p><strong>N</strong>o clasificado: malformaciones AV, Asherman, endometritis crónica.</p>
+        </div>
+      </div>
+
+      <h3>Fisiopatología de la Menstruación Normal</h3>
+      <p>La caída de progesterona al final del ciclo: (1) ↑ citocinas → leucocitos → enzimas líticas → degradación del estroma vascular de la capa funcional. (2) ↑ PGF2α → vasoconstricción de arteriolas espirales. (3) ↓ factor tisular e inhibidor del activador del plasminógeno-1 → ↑ fibrinólisis. Las arteriolas basales (insensibles a hormonas) irrigan la capa basal que persiste para regeneración.</p>
+
+      <h3>Diagnóstico</h3>
+      <p><span class="incantation">Evaluación cuantitativa:</span> tabla pictórica de evaluación de sangre (PBAC score >100 = sangrado abundante), cambio de compresa cada <3 h, coágulos >1 pulgada, hemoglobina <12 g/dL. <span class="incantation">Imagen:</span> ecografía transvaginal con Doppler color (antes del día 10 del ciclo para pólipos), SIS (sonohisterografía). <span class="incantation">Posmenopáusica:</span> grosor endometrial: si ≤4 mm sin riesgos → observar; si >4 mm o con factores de riesgo → biopsia endometrial.</p>
+
+      <h3>Hiperplasia Endometrial</h3>
+      <table class="grimoire-table">
+        <thead><tr><th>Tipo</th><th>Atipia</th><th>Riesgo Ca endometrial</th><th>Tratamiento</th></tr></thead>
+        <tbody>
+          <tr><td>Hiperplasia sin atipia</td><td>No</td><td>1–3%</td><td>Progestinas (AIC o DIU con levonorgestrel)</td></tr>
+          <tr><td>Neoplasia intraepitelial endometrial (NIE) con atipia</td><td>Sí</td><td>25–30% ya tiene Ca, 30% riesgo si no tratada</td><td>Histerectomía (de elección). Progestinas si desea fertilidad.</td></tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: FECUNDACIÓN E IMPLANTACIÓN -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="fecundacion">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-r">🦅</div>
+      <div class="section-title">Fecundación, Transporte e Implantación</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <h3>Proceso de Fertilización</h3>
+      <p>La fecundación ocurre en la ampolla tubárica, 12–24 horas tras la ovulación. El espermatozoide penetra la zona pelúcida mediante acrosina (reacción acrosómica) e hialuronidasa. La fusión de membranas desencadena la reacción cortical → bloqueo a la poliespermia. La ovulación completa su segunda división meiótica al ser fecundada, expulsando el segundo corpúsculo polar.</p>
+
+      <h3>Transporte e Implantación</h3>
+      <p>El blastocisto llega a la cavidad uterina 4–5 días post-ovulación. La zona pelúcida se disuelve (hatching) en días 5–6. La implantación ocurre días 6–10 post-ovulación en la pared posterior del cuerpo uterino (más frecuente). Requiere sincronía entre blastocisto competente y endometrio receptivo (ventana de implantación: días 20–24 del ciclo).</p>
+
+      <h3>Desarrollo del Trofoblasto</h3>
+      <p><span class="incantation">Citotrofoblasto:</span> capa interna proliferativa. <span class="incantation">Sincitiotrofoblasto:</span> capa externa invasiva, produce β-hCG desde día 8–10 post-ovulación (base del diagnóstico de embarazo). El sincitiotrofoblasto invade arterias espirales maternas → circulación uteroplacentaria establecida semanas 10–12. Fallo en esta invasión → base de la preeclampsia.</p>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">CRONOLOGÍA CLAVE</div>
+        Día 0: ovulación. Día 1: fecundación (ampolla). Días 2–3: mórula. Días 4–5: blastocisto llega al útero. Días 6–10: implantación. Día 8–10: detecta β-hCG. Semana 4–5: saco gestacional visible por TV-US. Semana 6: latido cardíaco fetal. Semana 10–12: invasión trofoblástica completa de arterias espirales.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: ETG -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="etg">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-r">🦅</div>
+      <div class="section-title">Enfermedad Trofoblástica Gestacional</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">CLASIFICACIÓN</div>
+        <span class="incantation">Premalignas:</span> mola hidatiforme completa (MHC) y parcial (MHP). <span class="incantation">Malignas (NTG):</span> mola invasiva, coriocarcinoma, tumor trofoblástico del sitio placentario (TTSP). Todas producen hCG → marcador diagnóstico y de seguimiento.
+      </div>
+
+      <h3>Genética — Lo Más Importante</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Tipo</th><th>Cariotipo</th><th>Origen</th><th>Patología</th></tr></thead>
+        <tbody>
+          <tr><td>Mola completa</td><td>46,XX (90%) o 46,XY (10%)</td><td>Androgenético — todo paterno. Óvulo vacío + 1 spz que duplica su ADN (o 2 spz). ADN mitocondrial: materno.</td><td>Hiperplasia trofoblástica difusa, sin vellosidades normales, sin tejido fetal</td></tr>
+          <tr><td>Mola parcial</td><td>69,XXX o 69,XXY (triploide)</td><td>Biparental — óvulo normal + 2 spz</td><td>Hiperplasia trofoblástica focal, vellosidades irregulares, puede haber tejido fetal</td></tr>
+          <tr><td>Coriocarcinoma</td><td>Variable</td><td>Cualquier tipo de embarazo</td><td>Tumores epiteliales productores hCG, necrosis central, arquitectura bifásica citotrofoblasto/sincitio</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Clínica y Diagnóstico</h3>
+      <p><span class="incantation">MHC:</span> sangrado vaginal 1er trimestre, útero grande para la edad gestacional, hiperemesis gravídica, hipertiroidismo (hCG comparte homología con TSH), preeclampsia antes de semana 20, quistes de teca luteínica. Ecografía: "tormenta de nieve" — masa heterogénea llenando cavidad uterina, sin embrión, sin líquido amniótico. No visible en 1er trimestre temprano.</p>
+      <p><span class="incantation">MHP:</span> presentación más tardía y silenciosa. Puede simular aborto espontáneo incompleto.</p>
+
+      <div class="horcrux-alert">β-hCG que se estabiliza o aumenta tras evacuación = neoplasia trofoblástica gestacional (NTG) persistente. Las pacientes deben monitorizarse con β-hCG semanal hasta normalización, luego mensual × 6 meses–1 año. No embarazo durante seguimiento.</div>
+
+      <h3>Evacuación y Manejo</h3>
+      <p><span class="incantation">Evacuación:</span> legrado por aspiración (independiente del tamaño uterino en pacientes que desean fertilidad). Rh negativo → inmunoglobulina anti-D (el factor Rh se expresa en el trofoblasto). No usar prostanoides (↑riesgo de émbolos trofoblásticos pulmonares).</p>
+
+      <h3>Puntuación FIGO para NTG</h3>
+      <p><span class="incantation">Bajo riesgo (0–6):</span> monoterapia con metotrexato o dactinomicina. Cura en 95%. <span class="incantation">Alto riesgo (≥7):</span> poliquimioterapia — EMA-CO (etopósido, metotrexato, dactinomicina, ciclofosfamida, vincristina). Factores: edad ≥40, intervalo &gt;12 meses, hCG >100,000 UI/L, metástasis cerebro/hígado, quimioterapia previa.</p>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">PRONÓSTICO POST-QUIMIOTERAPIA</div>
+        Fertilidad no comprometida por metotrexato + ácido folínico ni EMA-CO. Tasa de embarazo >83% post-tratamiento. No incremeta malformaciones congénitas. Evitar embarazo 12 meses post-quimioterapia para evitar confusión con recaída (↑hCG) y posible teratogenicidad.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: EMBARAZO ECTÓPICO -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="ectopico">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-r">🦅</div>
+      <div class="section-title">Embarazo Ectópico</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        Implantación del trofoblasto fuera de la cavidad uterina. Localización: ampolla 70% (más frecuente), istmo 12%, pabellón 11%, cuerno 2.4%, ovario 0.15–3%, cervical (raro). <strong>Cualquier metrorragia en mujer en edad fértil es un EEU hasta que se demuestre lo contrario.</strong>
+      </div>
+
+      <h3>Factores de Riesgo</h3>
+      <p><span class="incantation">Mayor riesgo:</span> EEU previo (2–10× más riesgo), cirugía tubárica, EPI/Chlamydia trachomatis (50% de EEU). DIU (10× mayor riesgo, especialmente DIU de cobre). Tabaco (↓ motilidad tubárica). Infertilidad y técnicas de reproducción asistida. Microprogestágenos. Edad materna avanzada.</p>
+
+      <h3>Fisiopatología — 3 Mecanismos</h3>
+      <p>(1) <span class="incantation">Anomalía de captación del ovocito:</span> trompa no captura correctamente → fecundación en Douglas → EEU ovárico o abdominal. (2) <span class="incantation">Retraso en la migración:</span> transporte lento del embrión (causa hormonal o mecánica) → implantación en trompa antes de llegar al útero. (3) <span class="incantation">Reflujo tubárico:</span> blastocisto llega al útero pero regresa a la trompa por alteraciones hormonales (explica EEU post-FIV).</p>
+
+      <h3>Cuadro Clínico</h3>
+      <p><span class="incantation">Tríada clásica:</span> amenorrea + dolor abdominopélvico lateralizado + metrorragia sepia escasa. Puede haber ausencia de cualquiera de los tres. En ruptura: "grito del Douglas" (dolor intenso en tacto vaginal), irritación peritoneal, hipotensión → urgencia quirúrgica vital.</p>
+
+      <h3>Diagnóstico</h3>
+      <p><span class="incantation">β-hCG:</span> confirma embarazo. Aumento &lt;66% en 48 h → embarazo anormal (no evolutivo o ectópico). El riesgo de ruptura NO es proporcional a la β-hCG. <span class="incantation">Zona discriminatoria:</span> β-hCG >1,000 UI/L + vacuidad uterina en TV-US → EEU hasta demostrar lo contrario. <span class="incantation">Ecografía TV:</span> hematosalpinge (trompa dilatada con coágulo), masa anexial, cuerpo amarillo ipsilateral (85%), hemoperitoneo en Douglas. Embrión extrauterino con latido: 100% diagnóstico pero solo en 10–20% de casos.</p>
+
+      <div class="horcrux-alert">EEU activo: β-hCG >5,000 UI/L, actividad cardíaca presente, hematosalpinge >3 cm, hemoperitoneo >100 mL → CONTRAINDICACIÓN para metotrexato → cirugía.</div>
+
+      <h3>Tratamiento</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Metotrexato (médico)</div>
+          <p>Antagonista de folato → destrucción de células trofoblásticas activas. Indicaciones: paciente estable, β-hCG &lt;5,000, hematosalpinge &lt;3 cm, sin actividad cardíaca, hemoperitoneo mínimo. Puntuación de Fernández &lt;13.</p>
+          <p>Efectos adversos: estomatitis, leucopenia, náuseas, alopecia. Negativización de β-hCG: 27–33 días promedio.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Cirugía</div>
+          <p><strong>Laparoscopia:</strong> vía de elección. <strong>Conservadora (salpingostomía):</strong> paciente joven, trompa contralateral comprometida, desea fertilidad futura. <strong>Radical (salpingectomía):</strong> EEU activo, trompa dañada, recidiva homolateral, hemostasia imposible. <strong>Laparotomía:</strong> hemoperitoneo masivo, inestabilidad hemodinámica.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 10: DIABETES GESTACIONAL -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="diabetes-gest">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-h">🦡</div>
+      <div class="section-title">Diabetes Gestacional</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        Intolerancia a los carbohidratos de gravedad variable con inicio o detección durante el embarazo. La complicación médica más frecuente del embarazo. Mayor incidencia en afroamericanas, mexicoamericanas y nativas americanas.
+      </div>
+
+      <h3>Metabolismo de la Glucosa en el Embarazo</h3>
+      <p>La placenta produce hormonas diabetogénicas: lactógeno placentario humano (HPL), progesterona, estrógenos, cortisol y prolactina → resistencia a insulina materna fisiológica (mayor en 2° y 3er trimestre) → asegura suministro continuo de glucosa al feto. En mujeres con reserva pancreática insuficiente → la resistencia insulínica supera la capacidad de compensación → hiperglucemia.</p>
+
+      <h3>Diagnóstico</h3>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">PROTOCOLO DE 2 PASOS (ACOG)</div>
+        <strong>Paso 1 (tamizaje universal 24–28 sem):</strong> Carga de 50 g glucosa oral, glucosa plasmática 1 h después. Umbral ≥130–140 mg/dL → positivo (sin importar hora de la última comida).<br>
+        <strong>Paso 2 (diagnóstico):</strong> OGTT 100 g, 3 horas, en ayuno. Criterios de Carpenter-Coustan: ayuno ≥95, 1h ≥180, 2h ≥155, 3h ≥140 mg/dL. 2 o más valores alterados = DG.<br>
+        <strong>Alternativa 1 paso (OMS/IADPSG):</strong> OGTT 75 g, 2 h: ayuno ≥92, 1h ≥180, 2h ≥153 mg/dL. 1 valor = diagnóstico.
+      </div>
+
+      <h3>Complicaciones — Efectos Fetales y Neonatales</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Complicación</th><th>Mecanismo</th><th>Nota clave</th></tr></thead>
+        <tbody>
+          <tr><td>Macrosomía fetal</td><td>Hiperglucemia materna → hiperinsulinemia fetal → crecimiento somático excesivo (salvo cerebro)</td><td>↑ significativa cuando glucosa media materna >130 mg/dL. IMC materno es FR independiente</td></tr>
+          <tr><td>Hipoglucemia neonatal</td><td>Hiperinsulinemia fetal persistente al cortar suministro de glucosa materna</td><td>Se correlaciona con péptido C en cordón umbilical</td></tr>
+          <tr><td>Hipocalcemia neonatal</td><td>Mecanismo no del todo claro, asociado a hipoparatiroidismo relativo</td><td>Ca total &lt;8 mg/dL en RN a término</td></tr>
+          <tr><td>Hiperbilirrubinemia/policitemia</td><td>Hipoxia relativa fetal → ↑ eritropoyetina → ↑ eritrocitos → ↑ bilirrubina por hemólisis</td><td>Policitemia secundaria a hipoxia por hiperglucemia</td></tr>
+          <tr><td>Distocia de hombros</td><td>Depósito graso excesivo en hombros y tronco del feto macrosómico</td><td>Relación HC/AC alterada</td></tr>
+          <tr><td>Malformaciones (DM pregestacional)</td><td>Radicales superóxido, alteración señalización celular por hiperglucemia periconcepción</td><td>Cardiovasculares >50%, secuencia regresión caudal 80× más probable</td></tr>
+          <tr><td>Síndrome dificultad respiratoria</td><td>Realmente más relacionado con prematuridad que con la diabetes en sí</td><td>Corticosteroides prenatales siguen siendo útiles</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Efectos Maternos (DM Pregestacional)</h3>
+      <p>Preeclampsia: 3–4× más frecuente. Si DM + HTA crónica: 12× mayor riesgo preeclampsia. Cetoacidosis diabética (DKA): 1% de embarazos con DM, ocurre con glucemias más bajas que fuera del embarazo por alcalosis respiratoria fisiológica. Retinopatía: puede empeorar en el embarazo (25% que no tenía la desarrolla). Nefropatía: 5% ya tiene compromiso renal; embarazo puede acelerar progresión en daño moderado-grave. Infecciones: vulvovaginitis Candida, IVU, IRP más frecuentes.</p>
+
+      <h3>Tratamiento</h3>
+      <p><span class="incantation">Metas glucémicas:</span> ayuno &lt;95 mg/dL, 1h posprandial &lt;140 mg/dL, 2h posprandial &lt;120 mg/dL. <span class="incantation">Dieta:</span> 55% carbohidratos, 20% proteínas, 25% grasas (&lt;10% saturadas). <span class="incantation">Ejercicio:</span> aeróbico + fuerza. <span class="incantation">Insulina:</span> gold standard en DG cuando no se controla con dieta/ejercicio. No cruza placenta. <span class="incantation">Metformina:</span> menos ganancia de peso materno, más partos prematuros — no aprobada por FDA para DG pero se usa. <span class="incantation">Vigilancia:</span> posprandial superior a preprandial.</p>
+
+      <div class="spell-box warning">
+        <div class="spell-box-title">ÁCIDO ACETILSALICÍLICO EN DM</div>
+        Se recomienda AAS 81 mg/día entre semanas 12–28 en mujeres diabéticas con alto riesgo de preeclampsia, continuado hasta el parto.
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 11: TRASTORNOS HIPERTENSIVOS -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="hipertension">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-r">🦅</div>
+      <div class="section-title">Trastornos Hipertensivos del Embarazo</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">CLASIFICACIÓN</div>
+        (1) Hipertensión gestacional. (2) Preeclampsia/eclampsia. (3) Preeclampsia superpuesta a HTA crónica. (4) HTA crónica. Complican 10% de los embarazos. La mayoría de muertes relacionadas son prevenibles.
+      </div>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Diagnóstico</th><th>Criterios</th></tr></thead>
+        <tbody>
+          <tr><td>HTA gestacional</td><td>PA ≥140/90 mmHg en 2 ocasiones, >20 sem, SIN proteinuria, PA normaliza &lt;12 sem posparto</td></tr>
+          <tr><td>Preeclampsia</td><td>HTA ≥140/90 después sem 20 + proteinuria (≥300 mg/24h, o relación P/Cr ≥0.3) O sin proteinuria pero con trombocitopenia &lt;100,000, Cr ≥1.1, transaminasas 2× normal, edema pulmonar, síntomas neurológicos</td></tr>
+          <tr><td>Preeclampsia severa</td><td>PAS ≥160 o PAD ≥110 mmHg (en 2 ocas), trombocitopenia, insuficiencia renal, transaminitis marcada, edema pulmonar, cefalea/alteraciones visuales, dolor epigástrico</td></tr>
+          <tr><td>Eclampsia</td><td>Convulsiones generalizadas en mujer con preeclampsia no atribuibles a otra causa</td></tr>
+          <tr><td>Síndrome HELLP</td><td>Hemolysis + Elevated Liver enzymes + Low Platelets. Peores resultados que preeclampsia sin HELLP</td></tr>
+          <tr><td>HTA crónica + preeclampsia</td><td>HTA conocida pre-20 sem + nueva proteinuria o empeoramiento de signos/síntomas</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Fisiopatología — Las Dos Etapas</h3>
+
+      <div class="spell-box blue-info">
+        <div class="spell-box-title">TEORÍA DE 2 ETAPAS</div>
+        <strong>Etapa I (Síndrome placentario):</strong> Invasión trofoblástica incompleta de las arterias espirales miometriales → arterias conservan capa muscular vasoconstrictora → vasos de alto flujo-resistencia (diámetro reducido ~50%) → hipoperfusión e hipoxia placentaria. Aparece aterosis aguda (similar a aterosclerosis), necrosis medial, daño endotelial. La placenta hipóxica libera sFlt-1 (secuestra VEGF y PlGF) y sEng (bloquea TGF-β, ↓ NO) → antiangiogénicos sistémicos.<br><br>
+        <strong>Etapa II (Síndrome materno):</strong> Disfunción endotelial sistémica. ↑ TNF-α, IL-1, IL-6. ↑ estrés oxidativo. ↓ NO → ↓ vasodilatación. ↑ TXA2, ↓ PGI2 → vasoconstricción y agregación plaquetaria. Vasoespasmo generalizado → HTA, proteinuria, trombocitopenia, lesión orgánica múltiple.
+      </div>
+
+      <h3>Manifestaciones por Órgano</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Riñón</div>
+          <p>Endoteliosis glomerular (hallazgo patognomónico) → ↓ TFG → proteinuria, retención líquidos. Ácido úrico ↑ (marcador de severidad). Lesión renal aguda en casos severos.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Hígado</div>
+          <p>Vasoespasmo → isquemia periportal → hemorragia periportal → ↑ AST/ALT (rara vez >500 U/L, casos graves >2,000). Dolor CSD o epigástrico = grave. Hematoma subcapsular → rotura = catástrofe.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">SNC</div>
+          <p>Vasoespasmo + edema cerebral → cefalea persistente, fosfenos, escotomas, visión borrosa, hiperreflexia, convulsiones (eclampsia). TC: hemorragias petequiales cortico-subcorticales; 60% hemorragia intracerebral macroscópica.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Hematológico</div>
+          <p>Trombocitopenia (activación plaquetaria + hemólisis microangiopática). Esquistocitos en frotis. ↑ LDH. ↓ Haptoglobina. Coagulopatía: ↑ fibrinopéptidos, ↑ dímero D, ↓ proteínas C/S/antitrombina III.</p>
+        </div>
+      </div>
+
+      <h3>Prevención y Tratamiento</h3>
+      <p><span class="incantation">AAS 81 mg/día:</span> entre semanas 12–28, en mujeres de alto riesgo (HTA crónica, DM, enfermedad renal, LES, preeclampsia previa, gestación múltiple, nuliparidad + otro factor de riesgo). <span class="incantation">Antihipertensivos:</span> labetalol IV, hidralazina IV, nifedipino VO para HTA severa aguda. Metildopa, nifedipino, labetalol para manejo crónico. <span class="incantation">Sulfato de magnesio:</span> prevención y tratamiento de eclampsia (neuroprotección, antiespasmódico). <span class="incantation">Parto:</span> único tratamiento definitivo. En preeclampsia severa ≥34 semanas → parto. En preeclampsia sin criterios de severidad → considerar manejo expectante hasta las 37 semanas.</p>
+
+      <div class="horcrux-alert">Síndrome HELLP: hemólisis + ↑ transaminasas + plaquetas &lt;100,000. Puede presentarse sin HTA ni proteinuria. El parto es el tratamiento definitivo. Las plaquetas pueden seguir bajando las primeras 24–48h postparto antes de recuperarse.</div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 12: SANGRADO 1ER TRIMESTRE -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="sangrado-1t">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-g">🦁</div>
+      <div class="section-title">Sangrado del Primer Trimestre — Aborto</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        <span class="incantation">Aborto:</span> pérdida gestacional antes de las 20 semanas o &lt;500 g. >80% ocurre en las primeras 12 semanas. La muerte del embrión precede a la expulsión en el 1er trimestre. ~50% de abortos espontáneos son aneuploides (trisomía 50–60%, monosomía X 9–13%, triploidía 11–12%). La trisomía más común específicamente: monosomía X (45,X = Síndrome de Turner).
+      </div>
+
+      <h3>Clasificación Clínica del Aborto Espontáneo</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Tipo</th><th>Cuello uterino</th><th>Tejido</th><th>Sangrado</th><th>Manejo</th></tr></thead>
+        <tbody>
+          <tr><td>Amenaza de aborto</td><td>Cerrado</td><td>Intacto, embrión vivo</td><td>Presente</td><td>Observación, paracetamol. Sin reposo en cama.</td></tr>
+          <tr><td>Aborto inevitable</td><td>Abierto</td><td>En canal o próximo a salir</td><td>Abundante</td><td>Evacuación</td></tr>
+          <tr><td>Aborto incompleto</td><td>Abierto</td><td>Parcialmente expulsado</td><td>Variable</td><td>Aspiración, misoprostol, o expectante</td></tr>
+          <tr><td>Aborto completo</td><td>Cerrado</td><td>Totalmente expulsado</td><td>Disminuye</td><td>Confirmar con US (endometrio delgado) + β-hCG</td></tr>
+          <tr><td>Aborto retenido (missed)</td><td>Cerrado</td><td>Retenido, embrión muerto</td><td>Mínimo o ninguno</td><td>Expectante, misoprostol ± mifepristona, o quirúrgico</td></tr>
+          <tr><td>Aborto séptico</td><td>Variable</td><td>Retenido + infección</td><td>Maloliente</td><td>ATB amplio espectro + evacuación urgente</td></tr>
+        </tbody>
+      </table>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">DIAGNÓSTICO ULTRASONOGRÁFICO DE EMBARAZO NO VIABLE</div>
+        Saco gestacional ≥25 mm SIN embrión = no viable. Embrión con CRL ≥7 mm SIN latido cardíaco = no viable. β-hCG que no aumenta ≥66% en 48h = embarazo anormal.
+      </div>
+
+      <h3>Aborto Recurrente</h3>
+      <p><span class="incantation">Definición:</span> 2 o más pérdidas gestacionales confirmadas por ecografía o histopatología (ASRM 2020). Primario (nunca embarazo viable) vs secundario (pérdidas tras parto previo). <span class="incantation">Etiología:</span> anomalías cromosómicas parentales (cariotipo a ambos padres), síndrome antifosfolípido (medir anticuerpos), endocrinopatías (HbA1c, TSH, prolactina), anomalías uterinas (SIS o HSG), trombofilia heredada.</p>
+
+      <h3>Inmunoglobulina Anti-D (RhoGAM)</h3>
+      <p>Toda mujer Rh negativa no sensibilizada con aborto espontáneo o inducido debe recibirla. ≤12 semanas: 50–120 µg. ≥13 semanas: 300 µg. Administrar dentro de las 72 horas. Sin profilaxis: ~2% se aloinmunizan; tras D&C: hasta 5%.</p>
+
+      <h3>Aborto Médico — Esquema Estándar (&lt;70 días)</h3>
+      <p>Mifepristona 200 mg VO (antagonista progesterona + maduración cervical). 24–48h después: misoprostol 800 µg vaginal, bucal o sublingual (análogo PGE1 → contracciones + maduración cervical). Efectividad: 96–100%. Seguimiento: reevaluación 1–2 semanas + β-hCG seriada.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 13: SANGRADO 2-3 TRIMESTRE -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="sangrado-2-3t">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-g">🦁</div>
+      <div class="section-title">Sangrado del 2° y 3er Trimestre</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">TRES GRANDES TRASTORNOS PLACENTARIOS</div>
+        Desprendimiento prematuro de placenta normoinserta (DPPNI), placenta previa, y espectro de placenta accreta (PAS). Contribuyen sustancialmente a la mortalidad materna.
+      </div>
+
+      <h3>Desprendimiento Prematuro de Placenta Normoinserta (DPPNI)</h3>
+
+      <div class="spell-box high-yield">
+        <div class="spell-box-title">FISIOPATOLOGÍA</div>
+        Ruptura de arteria espiral decidual → hemorragia en decidua basal → hematoma retroplacentario → expansión comprime y separa placenta → tromboplastina placentaria a circulación materna → CID. La sangre del hematoma es principalmente materna. En preeclampsia: la aterosis preexistente predispone.
+      </div>
+
+      <p><span class="incantation">Cuadro clínico:</span> inicio súbito de dolor abdominal + sangrado vaginal + sensibilidad uterina + hipertonía (útero leñoso). El sangrado puede ser oculto (20% de casos — hematoma retroplacentario sin exteriorización). La causa más común de coagulopatía de consumo obstétrica (CID). Fibrinógeno &lt;150 mg/dL = coagulopatía clínica significativa.</p>
+
+      <p><span class="incantation">Factores de riesgo:</span> HTA (más frecuente — gestacional, preeclampsia, crónica; HELLP confiere mayor riesgo), RPM pretérmino, tabaquismo, cocaína, trauma abdominal, DPPNI previo, MSAFP elevada.</p>
+
+      <div class="horcrux-alert">Útero de Couvelaire (apoplejía uteroplacentaria): extravasación de sangre en miometrio y serosa durante cesárea → hemorragia intersticial → puede causar atonía uterina. Síndrome de Sheehan: necrosis hipofisaria post-hemorragia intraparto grave.</div>
+
+      <p><span class="incantation">Manejo:</span> Feto comprometido → cesárea urgente. Feto muerto → parto vaginal preferido. Coagulopatía significativa → contraindicación relativa de cesárea. DPPNI crónico (secuencia desprendimiento-oligohidramnios) → manejo expectante con vigilancia estrecha.</p>
+
+      <h3>Placenta Previa</h3>
+      <p><span class="incantation">Definición:</span> placenta implantada en segmento uterino inferior, cubriendo parcial o totalmente el orificio cervical interno. Placenta de inserción baja: borde placentario a &lt;2 cm del OCI sin cubrirlo.</p>
+
+      <p><span class="incantation">Clínica:</span> sangrado vaginal indoloro — signo más característico. Suele iniciar en 2°-3er trimestre, cesa espontáneamente pero recurrente. No hay hipertonía uterina (diferencia clave con DPPNI). La palpación digital puede causar hemorragia torrencial.</p>
+
+      <p><span class="incantation">Factores de riesgo:</span> cesáreas previas (↑ 8× con >4 cesáreas + >4 partos), multiparidad, edad materna avanzada, tabaquismo, TRA, gestación múltiple, MSAFP elevada inexplicable.</p>
+
+      <p><span class="incantation">Migración placentaria:</span> movimiento aparente de la placenta al alejarse del OCI por crecimiento diferencial del segmento inferior. Las placentas de inserción baja que no cubren el OCI tienen baja probabilidad de persistir como PP al término. Las que cubren el OCI: ~40% persisten al parto.</p>
+
+      <p><span class="incantation">Manejo:</span> Diagnóstico por US transvaginal (seguro incluso con sangrado). No tacto digital. Si sangrado activo + feto prematuro → hospitalización, observación estrecha, maduración pulmonar. Sin sangrado cerca del término → cesárea programada 36–37 semanas. No usar tocolíticos en hemorragia activa.</p>
+
+      <h3>Espectro de Placenta Accreta (PAS)</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Grado</th><th>Invasión</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td>Accreta</td><td>Hasta miometrio</td><td>Vellosidades adheridas al miometrio (sin decidua de por medio)</td></tr>
+          <tr><td>Increta</td><td>Dentro del miometrio</td><td>Vellosidades invaden el miometrio</td></tr>
+          <tr><td>Percreta</td><td>Atraviesa miometrio</td><td>Vellosidades penetran serosa o estructuras adyacentes (vejiga, intestino)</td></tr>
+        </tbody>
+      </table>
+
+      <p><span class="incantation">Fisiopatología:</span> ausencia parcial o total de decidua basal y capa de Nitabuch → sin línea de clivaje → cotiledones anclados. Defecto endometrial constitucional, frecuentemente tras cicatriz de cesárea o instrumentación uterina.</p>
+
+      <p><span class="incantation">Factores de riesgo más importantes:</span> cicatriz uterina previa (especialmente cesárea) + placenta previa concurrente. Riesgo de PAS en placenta previa: 3% sin cesárea previa → 67% con ≥3 cesáreas previas.</p>
+
+      <p><span class="incantation">Diagnóstico ecográfico:</span> lagunas placentarias ("queso suizo"), adelgazamiento miometrio retroplacentario (&lt;1 mm), interrupción de interfaz serosa vejiga-útero, vasos puente hasta serosa, abultamiento placentario. Doppler color: vascularización anormal.</p>
+
+      <p><span class="incantation">Manejo:</span> histerectomía cesárea programada (gold standard) con equipo multidisciplinario. Conservación ovárica salvo antecedente familiar de Ca ovario o posmenopausia. La conservación uterina (placenta in situ) se puede intentar en casos seleccionados.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 14: PARTO PRETÉRMINO Y RPM -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="parto-pretermino">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-h">🦡</div>
+      <div class="section-title">Parto Pretérmino y Ruptura Prematura de Membranas</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINICIONES</div>
+        <span class="incantation">Parto pretérmino:</span> nacimiento antes de las 37 semanas completas de gestación. Causa principal de morbi-mortalidad neonatal. <span class="incantation">RPM:</span> ruptura de membranas antes del inicio del trabajo de parto, a cualquier edad gestacional. <span class="incantation">RPM pretérmino (RPMP):</span> RPM antes de las 37 semanas. <span class="incantation">RPMP lejos del término:</span> antes de las 34 semanas.
+      </div>
+
+      <h3>Fisiopatología del Parto Pretérmino</h3>
+      <p>Múltiples vías fisiopatológicas convergen en activación miometrial prematura: (1) <span class="incantation">Infección/inflamación:</span> corioamnionitis → citocinas inflamatorias → PGE2 y PGF2α → contracciones. Causa más común en pretérmino extremo. (2) <span class="incantation">Isquemia uteroplacentaria:</span> DPPNI, insuficiencia placentaria. (3) <span class="incantation">Sobredistensión uterina:</span> gemelaridad, polihidramnios. (4) <span class="incantation">Decidua hemorrágica.</span> (5) <span class="incantation">Insuficiencia cervical:</span> dilatación indolora progresiva sin contracciones.</p>
+
+      <h3>Factores de Riesgo</h3>
+      <p>Parto pretérmino previo (mayor FR individual), gestación múltiple, RPMP previa, infecciones genitourinarias, tabaquismo, bajo nivel socioeconómico, IMC extremo, intervalo intergestacional corto, anomalías uterinas. <span class="incantation">Marcador clínico:</span> longitud cervical &lt;25 mm entre semanas 16–24 → mayor riesgo de PP espontáneo.</p>
+
+      <h3>Diagnóstico</h3>
+      <p><span class="incantation">Parto pretérmino:</span> contracciones regulares (≥4 en 20 min o ≥8 en 60 min) con cambios cervicales documentados antes de las 37 semanas. <span class="incantation">RPM:</span> examen con espéculo estéril → acúmulo de líquido amniótico en fondo de saco. pH vaginal alcalino (>6.5 por líquido amniótico, pH vaginal normal 4–4.5). Cristalización en helecho (ferning). Fibronectina fetal &lt;50 ng/mL = muy buen valor predictivo negativo de parto en 7 días.</p>
+
+      <h3>Manejo</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Tocolisis (retardo temporal del parto)</div>
+          <p>Objetivo: ganar 48h para administrar corticosteroides y transferir a nivel terciario. No prolonga significativamente el embarazo a largo plazo.</p>
+          <p><strong>Agentes:</strong> nifedipino (Ca-antagonista, 1° línea oral), indometacina (&lt;32 sem, inhibidor COX), atosibán (antagonista oxitocina, Europa), ritodrina/salbutamol (β-miméticos, más efectos adversos). No usar en infección activa, DPPNI, preeclampsia severa.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Maduración pulmonar y neuroprotección</div>
+          <p><strong>Corticosteroides:</strong> betametasona 12 mg IM c/24h × 2 dosis (o dexametasona 6 mg c/12h × 4 dosis). Indicados entre 24–34 semanas. Reducen SDR, hemorragia intraventricular, enterocolitis necrosante.</p>
+          <p><strong>Sulfato de magnesio:</strong> neuroprotección fetal en &lt;32 semanas. Reduce riesgo de parálisis cerebral.</p>
+        </div>
+      </div>
+
+      <p><span class="incantation">En RPMP sin infección ni compromiso fetal:</span> manejo expectante con vigilancia estrecha. Antibióticos de latencia: ampicilina + eritromicina × 7 días (prolongan latencia, reducen infección). En RPMP con infección (corioamnionitis): antibióticos de amplio espectro + parto sin demora.</p>
+
+      <h3>Complicaciones Neonatales por Prematuridad</h3>
+      <p>SDR, hemorragia intraventricular, leucomalacia periventricular, enterocolitis necrosante, apnea de la prematurez, hipotermia, hipoglucemia, retinopatía de la prematurez. En RPMP antes de la viabilidad: hipoplasia pulmonar (la más característica por oligohidramnios crónico), deformidades esqueléticas por compresión.</p>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 15: PUERPERIO PATOLÓGICO -->
+  <!-- ============================================================ -->
+  <div class="grimoire-section" id="puerperio">
+    <div class="section-header" onclick="toggleSection(this)">
+      <div class="section-house-badge badge-h">🦡</div>
+      <div class="section-title">Puerperio Patológico</div>
+      <div class="section-toggle">▼</div>
+    </div>
+    <div class="section-body">
+
+      <div class="spell-box definition">
+        <div class="spell-box-title">DEFINITIO ARCANA</div>
+        Período posparto (4–6 semanas) donde regresan los cambios fisiológicos del embarazo. <span class="incantation">Fiebre puerperal:</span> temperatura ≥38°C en 2 ocasiones separadas por al menos 6 h, después de las primeras 24h posparto. La infección fue históricamente la principal causa de mortalidad materna.
+      </div>
+
+      <h3>Diagnóstico Diferencial de Fiebre Puerperal — Las "5 W"</h3>
+
+      <table class="grimoire-table">
+        <thead><tr><th>Momento</th><th>Causa</th><th>Datos clave</th></tr></thead>
+        <tbody>
+          <tr><td>Primeras 24h</td><td>Estreptococo grupo A (virulento), strep grupo B</td><td>Fiebre ≥39°C, loquios escasos e inodoros, deterioro rápido</td></tr>
+          <tr><td>Días 1–3</td><td>Metritis puerperal (endomiometritis)</td><td>Sensibilidad uterina, loquios malolientes, leucocitosis 15,000–30,000</td></tr>
+          <tr><td>Días 3–5</td><td>Infección urinaria, infección herida quirúrgica</td><td>Disuria, herida eritematosa, supurante</td></tr>
+          <tr><td>Días 5–7</td><td>Mastitis</td><td>Mama dura, roja, dolorosa, casi siempre unilateral</td></tr>
+          <tr><td>&gt;1 semana</td><td>Tromboflebitis pélvica séptica, absceso pélvico</td><td>Fiebre en agujas, escalofríos, sin foco claro</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Metritis Puerperal</h3>
+      <p><span class="incantation">FR más importante:</span> vía del parto — cesárea eleva riesgo dramáticamente. También: trabajo de parto prolongado, RPM, múltiples exámenes cervicales, monitorización interna, corioamnionitis, obesidad, bajo NSE. <span class="incantation">Microbiología:</span> polimicrobiana — Bacteroides, E. coli, Streptococcus, Enterococcus, Gardnerella. SARM en incisiones. <span class="incantation">Tratamiento:</span> ampicilina + gentamicina (90% respuesta en parto vaginal). Parto vaginal leve → vía oral/IM puede ser suficiente. Metritis post-cesárea moderada-grave → IV amplio espectro. Respuesta esperada: 48–72h. Profilaxis cesárea: cefalosporina 1a generación dosis única 2g IV (+ azitromicina reduce infección de 12 a 6%).</p>
+
+      <h3>Complicaciones de la Infección Uterina</h3>
+
+      <div class="potion-grid cols-2">
+        <div class="potion-card">
+          <div class="potion-card-title">Flemón parametrial</div>
+          <p>Celulitis parametrial intensa que forma zona de induración en ligamento ancho. Sospechar si fiebre persiste >72h con ATB IV. Manejo: ATB prolongado. Si abscesa → drenaje.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Tromboflebitis pélvica séptica</div>
+          <p>Extensión de infección a venas ováricas (drenan sitio placentario). Clínica: fiebre en agujas, escalofríos, dolor cuadrante inferior. Sin foco evidente. Dx: TC/RM. TX: heparina + ATB.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Fascitis necrotizante</div>
+          <p>Infección necrotizante polimicrobiana de incisión abdominal o perineal. Síntomas 3–5 días posparto. Necrosis tisular significativa. TX: desbridamiento quirúrgico amplio + ATB IV + UCI.</p>
+        </div>
+        <div class="potion-card">
+          <div class="potion-card-title">Síndrome de shock tóxico</div>
+          <p>S. aureus (TSST-1) → lesión endotelial profunda. Fiebre + erupción eritematosa difusa + confusión + hipotensión. TX: ATB anti-estafilocócico + soporte hemodinámico.</p>
+        </div>
+      </div>
+
+      <h3>Mastitis Puerperal</h3>
+      <p><span class="incantation">Incidencia:</span> ~3% posparto. Síntomas: raramente antes de la 1a semana; generalmente semanas 3–4. <span class="incantation">Clínica:</span> unilateral (casi siempre), mama dura/roja/dolorosa, fiebre, escalofríos. Microorganismo: S. aureus (incluyendo SARM) más frecuente; fuente: nariz/garganta del neonato. <span class="incantation">Tratamiento:</span> dicloxacilina o cefalexina (SARM → TMP-SMX o clindamicina). Continuar lactancia. Inicio ATB correcto → resolución en 48h. 10% desarrolla absceso (drenaje necesario → aspiración guiada por US preferida sobre incisión quirúrgica).</p>
+
+      <h3>Insuficiencia Cervical</h3>
+      <p>Dilatación cervical indolora en 2° trimestre → pérdida gestacional tardía recurrente. Causas: trauma cervical previo, DES, síndromes de Marfan y Ehlers-Danlos. Tx: cerclaje cervical (McDonald o Shirodkar) en pacientes seleccionadas.</p>
+
+    </div>
+  </div>
+
+  <div class="grimoire-footer">
+    <p>✦ In necessariis unitas, in dubiis libertas, in omnibus caritas ✦</p>
+    <p style="font-size:0.85rem;margin-top:0.4rem;opacity:0.6">Grimorio compilado para el internado clínico · Tec de Monterrey · 2025</p>
+  </div>
+
+</div>
+
+<!-- SCROLL TO TOP -->
+<a id="scroll-top" href="#" title="Volver arriba">↑</a>
+
+<script>
+function toggleSection(header) {
+  const body = header.nextElementSibling;
+  const toggle = header.querySelector('.section-toggle');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  toggle.classList.toggle('open', !isOpen);
+}
+
+document.querySelectorAll('.toc-item').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (!target) return;
+    const header = target.querySelector('.section-header');
+    const body = target.querySelector('.section-body');
+    const toggle = target.querySelector('.section-toggle');
+    if (!body.classList.contains('open')) {
+      body.classList.add('open');
+      toggle.classList.add('open');
+    }
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  });
+});
+
+document.querySelectorAll('.house-pill').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
